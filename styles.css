@@ -1,0 +1,85 @@
+:root{
+  --teal-950:#02181c; --teal-900:#04272c; --teal-800:#06363c;
+  --gold:#f5c451; --gold-soft:#ffe3a3; --ink:#eaf6f3; --muted:#9fc4bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  background:radial-gradient(120% 90% at 50% 0%,var(--teal-800) 0%,var(--teal-900) 45%,var(--teal-950) 100%);
+  color:var(--ink);min-height:100vh;
+}
+.hero{text-align:center;padding:2.6rem 1rem 1.2rem}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:700}
+h1{
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;
+  font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:.45rem 0 .6rem;
+  background:linear-gradient(180deg,#fff8e6,var(--gold-soft) 55%,var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 42px rgba(245,196,81,.15);
+}
+.subtitle{color:var(--muted);max-width:34rem;margin:0 auto;font-size:clamp(.95rem,2.4vw,1.08rem)}
+main{width:min(1100px,94vw);margin:0 auto;padding-bottom:2rem}
+
+.stage-wrap{
+  position:relative;margin-top:1.4rem;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(245,196,81,.22);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset,0 0 90px rgba(20,120,110,.25);
+  background:#032025;
+}
+#stage{height:min(78vh,720px);min-height:440px}
+#stage canvas{display:block;width:100%;height:100%}
+.stage-ui{
+  position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.7rem;
+  align-items:center;justify-content:space-between;padding:1rem 1.1rem;
+  background:linear-gradient(180deg,transparent,rgba(2,20,24,.72));
+  pointer-events:none;
+}
+.stage-label{
+  font-family:Georgia,serif;font-style:italic;color:var(--gold-soft);
+  font-size:clamp(.95rem,2.6vw,1.15rem);text-shadow:0 2px 14px rgba(0,0,0,.8);
+}
+#replay{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+  font:inherit;font-weight:700;font-size:.95rem;color:#231600;
+  background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+  border:none;border-radius:999px;padding:.72rem 1.25rem;
+  box-shadow:0 10px 28px rgba(245,196,81,.35);transition:transform .18s ease,box-shadow .18s ease;
+}
+#replay:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(245,196,81,.45)}
+#replay:active{transform:translateY(0)}
+#replay:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;color:var(--gold-soft);background:rgba(2,24,28,.92)}
+.fallback[hidden]{display:none}
+
+.editor{
+  margin-top:1.6rem;border-radius:16px;overflow:hidden;background:#0b0e14;
+  border:1px solid rgba(255,255,255,.09);box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+.editor-head{display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;background:#11151f;border-bottom:1px solid rgba(255,255,255,.07)}
+.dot{width:13px;height:13px;border-radius:50%;flex:none}
+.dot.red{background:#ff5f57}.dot.yellow{background:#febc2e}.dot.green{background:#28c840}
+.editor-title{margin-left:.6rem;color:#8b93a7;font-size:.85rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+.editor-body{display:flex;overflow-x:auto}
+.editor-body pre{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:.86rem;line-height:1.65;padding:1.1rem 0;
+}
+.line-numbers{
+  text-align:right;color:#3d465e;user-select:none;padding-left:1rem;padding-right:.9rem;
+  border-right:1px solid rgba(255,255,255,.06);position:sticky;left:0;background:#0b0e14;
+}
+.code{padding-left:1.1rem;padding-right:1.4rem;color:#d6deeb}
+.tok-kw{color:#c792ea}.tok-str{color:#ecc48d}.tok-num{color:#f78c6c}
+.tok-fn{color:#82aaff}.tok-com{color:#5f7a72;font-style:italic}.tok-prop{color:#addb67}
+
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2.4rem}
+@media (max-width:640px){
+  #stage{height:68vh;min-height:400px}
+  .stage-ui{justify-content:center;text-align:center}
+  .editor-body pre{font-size:.78rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #replay{transition:none}
+}
